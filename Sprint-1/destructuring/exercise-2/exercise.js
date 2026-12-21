@@ -70,3 +70,24 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+// Task 1: Display full names of Gryffindor members
+const printGryffindorMembers = (people) => {
+  people
+    .filter(({ house }) => house === "Gryffindor")
+    .forEach(({ firstName, lastName }) => {
+      console.log(`${firstName} ${lastName}`);
+    });
+};
+
+// Task 2: Display full names of teachers with pets
+const printTeachersWithPets = (people) => {
+  people
+    .filter(({ occupation, pet }) => occupation === "Teacher" && pet !== null)
+    .forEach(({ firstName, lastName }) => {
+      console.log(`${firstName} ${lastName}`);
+    });
+};
+
+printGryffindorMembers(hogwarts);
+printTeachersWithPets(hogwarts);
